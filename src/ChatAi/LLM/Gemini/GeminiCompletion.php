@@ -109,7 +109,8 @@ class GeminiCompletion implements ChatLLM
                 HumanMessage::class => $this->convertHumanMessageToArr($message),
                 AIMessage::class => $this->convertAIMessageToArr($message),
                 ToolMessage::class => $this->convertToolMessageToArr($message),
-                DeveloperMessage::class => $this->convertDeveloperMessageToArr($message),
+                // Gemini は developer があると system を無視するため送信しない
+                DeveloperMessage::class => [],
                 UserMessage::class => $this->convertUserMessageToArr($message),
             };
 
