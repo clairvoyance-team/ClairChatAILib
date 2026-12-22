@@ -30,7 +30,7 @@ class GeminiLLMTest extends TestCase
     /**
      * @throws MissingInputVariablesException
      */
-    #[TestDox("システムメッセージをAPIリクエストのmessages配列に変換できる")]
+    #[TestDox("システムメッセージをAPIリクエストのmessages配列に変換でき、DeveloperMessageは除外される")]
     public function test_canConvertSystemMessage(): void
     {
         $prompt_value = new ChatPromptValue([
@@ -40,15 +40,11 @@ class GeminiLLMTest extends TestCase
         ]);
         $result = $this->gemini_chat->convertChatPromptToArr($prompt_value);
 
-        // 文字列で返ってくることを期待する
+        // DeveloperMessage は Gemini には送信しない
         $expected = [
             [
                 "role" => "system",
                 "content" => "あなたは日本語を話すアドバイザーです。"
-            ],
-            [
-                "role" => "developer",
-                "content" => "あんまり変なこと言わないでね。"
             ],
             [
                 "role" => "user",
