@@ -59,12 +59,11 @@ class GeminiCompletion implements ChatLLM
                 'Content-Type'  => 'application/json',
             ],
             'json' => [
-                'model'    => $request_arr["model"],
-                'messages' => $request_arr["messages"],
-                'response_format' => [
-                    'type' => 'json_object'
-                ],
-                // SDKだとエラーになるような独自パラメータも自由に送れる
+                'model'           => $request_arr["model"],
+                'messages'        => $request_arr["messages"],
+                'temperature'     => $request_arr["temperature"] ?? null,
+                'response_format' => $request_arr["response_format"] ?? null,
+                'tools'           => $request_arr["tools"] ?? null,
             ],
             'http_errors' => false, // 404などでも例外を投げずにレスポンスを取得する
         ];
