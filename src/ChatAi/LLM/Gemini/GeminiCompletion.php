@@ -63,6 +63,10 @@ class GeminiCompletion implements ChatLLM
                 'messages'        => $request_arr["messages"],
                 'temperature'     => $request_arr["temperature"] ?? null,
                 'response_format' => $request_arr["response_format"] ?? null,
+                // OpenAI互換APIでは Gemini 固有の設定を extra_body.google に入れる
+                'extra_body'      => isset($request_arr["safety_settings"])
+                    ? ['google' => ['safety_settings' => $request_arr["safety_settings"]]]
+                    : null,
                 'tools'           => $request_arr["tools"] ?? null,
             ],
             'http_errors' => false, // 404などでも例外を投げずにレスポンスを取得する
