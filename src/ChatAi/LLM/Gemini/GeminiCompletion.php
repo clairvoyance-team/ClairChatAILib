@@ -59,12 +59,15 @@ class GeminiCompletion implements ChatLLM
                 'Content-Type'  => 'application/json',
             ],
             'json' => [
-                'model'    => $request_arr["model"],
-                'messages' => $request_arr["messages"],
-                'response_format' => [
-                    'type' => 'json_object'
-                ],
-                // SDKだとエラーになるような独自パラメータも自由に送れる
+                'model'           => $request_arr["model"],
+                'messages'        => $request_arr["messages"],
+                'temperature'     => $request_arr["temperature"] ?? null,
+                'response_format' => $request_arr["response_format"] ?? null,
+                // OpenAI互換APIでは Gemini 固有の設定を extra_body.google に入れる
+                'extra_body'      => isset($request_arr["safety_settings"])
+                    ? ['google' => ['safety_settings' => $request_arr["safety_settings"]]]
+                    : null,
+                'tools'           => $request_arr["tools"] ?? null,
             ],
             'http_errors' => false, // 404などでも例外を投げずにレスポンスを取得する
         ];
@@ -109,7 +112,8 @@ class GeminiCompletion implements ChatLLM
                 HumanMessage::class => $this->convertHumanMessageToArr($message),
                 AIMessage::class => $this->convertAIMessageToArr($message),
                 ToolMessage::class => $this->convertToolMessageToArr($message),
-                DeveloperMessage::class => $this->convertDeveloperMessageToArr($message),
+                // Gemini は developer があると system を無視するため送信しない
+                DeveloperMessage::class => [],
                 UserMessage::class => $this->convertUserMessageToArr($message),
             };
 

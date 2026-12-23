@@ -55,9 +55,9 @@ class GeminiResult implements LLMResult
                 "content_filter" => StopReason::Filter,
                 "safety" => StopReason::Safety,
                 "tool_calls" => StopReason::ToolCall,
-                "content_filter" => StopReason::ContentFilter,
                 "incomplete" => StopReason::Uncompleted,
-                null => StopReason::Uncompleted
+                null => StopReason::Uncompleted,
+                default => StopReason::Uncompleted,
             };
             $message = $v->message;
             $content = is_array($message)

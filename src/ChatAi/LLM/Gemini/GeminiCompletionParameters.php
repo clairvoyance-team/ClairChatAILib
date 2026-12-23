@@ -38,6 +38,8 @@ class GeminiCompletionParameters implements Parameters
 
     public readonly ?string $user;
 
+    public readonly ?array $safety_settings;
+
 
     public function __construct(array $params)
     {
